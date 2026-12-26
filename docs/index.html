@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stallions · Mini Program screen tour</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #102e55; font: 16px/1.5 system-ui, sans-serif; background: #f5f7fa }
+  main { margin: auto; max-width: 930px; min-height: 100vh; display: flex; align-items: center; justify-content: space-around; gap: 48px; padding: 32px }
+  section { max-width: 360px }
+  h1 { margin: 0; font: bold 38px Georgia, serif; letter-spacing: 2px }
+  h1::after { content: ""; display: block; width: 52px; height: 5px; background: #ffdf0f; margin-top: 12px }
+  p { color: #44566d }
+  nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 26px 0 }
+  button { font: inherit; font-weight: 600; min-height: 46px; padding: 8px; border: 1px solid #c5d0dc; border-radius: 4px; background: white; color: inherit; cursor: pointer }
+  button:hover { border-color: #102e55 }
+  button[aria-pressed=true] { border-color: #ffdf0f; background: #ffdf0f }
+  a { color: inherit; font-weight: 600; text-underline-offset: 4px }
+  img { display: block; width: min(390px, 42vh, 100%); height: auto; border: 1px solid #d5dfe8 }
+  #note { min-height: 72px }
+  @media(max-width: 720px) {
+    main { flex-direction: column; padding: 20px 14px; gap: 16px }
+    h1 { font-size: 24px }
+    section { width: 100%; max-width: 390px }
+    nav { grid-template-columns: repeat(3, 1fr); margin: 12px 0 }
+    p, a { font-size: 14px; margin: 10px 0 }
+    #note { min-height: 42px }
+    img { width: min(390px, 100%) }
+  }
+</style>
+<main>
+  <section>
+    <h1>STALLIONS</h1>
+    <p>Varsity athletics · WeChat Mini Program</p>
+    <p>Browse six static browser reproductions of the Mini Program. All records are fictional. Editing requires WeChat DevTools.</p>
+    <nav aria-label="Select a screen">
+      <button data-screen="home" aria-pressed="true">Home</button>
+      <button data-screen="news">News</button>
+      <button data-screen="results">Results</button>
+      <button data-screen="roster">Roster</button>
+      <button data-screen="fixtures">Fixtures</button>
+      <button data-screen="edit">Editor</button>
+    </nav>
+    <p id="note" aria-live="polite">The team directory sits beside the latest announcements and upcoming games.</p>
+    <a href="https://github.com/felixchen816/stallions-wechat-miniprogram">View source on GitHub ↗</a>
+  </section>
+  <img src="screenshots/home.png" alt="Home screen with three teams and upcoming games" width="390" height="844">
+</main>
+<script>
+  const notes = {
+    home: document.querySelector('#note').textContent,
+    news: 'Football announcements open in full inside the Mini Program.',
+    results: 'An away win and a draw, both scored from the Stallions’ perspective.',
+    roster: 'The roster lists players by jersey number, with positions and optional roles.',
+    fixtures: 'Upcoming games appear first. Postponed games remain visible without scores.',
+    edit: 'The local demo editor supports a title, body, date and optional team illustration.'
+  }
+  const screen = document.querySelector('img')
+  const buttons = document.querySelectorAll('button')
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.screen
+      screen.src = 'screenshots/' + key + '.png'
+      screen.alt = button.textContent + ' screen. ' + notes[key]
+      document.querySelector('#note').textContent = notes[key]
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button))
+    })
+  }
+</script>
+</html>
