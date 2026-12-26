@@ -1,0 +1,21 @@
+<view class="content">
+  <view class="wordmark">STALLIONS</view>
+  <view class="sample">Sample data for demonstration</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <block wx:else>
+    <picker range="{{choices}}" value="{{choice}}" bindchange="chooseTeam">
+      <view class="setting_item row"><text>My team</text><text>{{choices[choice]}} ›</text></view>
+    </picker>
+    <button class="quiet" wx:if="{{favorite}}" bindtap="openTeam" data-team="{{favorite.id}}">Open {{favorite.name}}</button>
+    <view class="setting_item row">
+      <text>Demo admin</text>
+      <switch checked="{{isAdmin}}" bindchange="toggleAdminStatus" color="#153b6d"/>
+    </view>
+    <view class="meta">Anyone using this device can enable editing. Changes stay on this device. Use fictional information only.</view>
+    <block wx:if="{{isAdmin}}">
+      <view class="section">Choose a team to edit</view>
+      <button class="quiet" wx:for="{{teams}}" wx:key="id" data-team="{{item.id}}" bindtap="openTeam">{{item.name}} ›</button>
+    </block>
+  </block>
+  <button class="quiet danger" bindtap="confirmReset">Reset sample data</button>
+</view>

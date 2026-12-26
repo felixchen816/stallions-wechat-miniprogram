@@ -1,0 +1,55 @@
+<view wx:if="{{error}}" class="content error">{{error}}</view>
+<block wx:else>
+  <view class="masthead">
+    <view class="wordmark">STALLIONS</view>
+    <view class="rule"></view>
+    <view class="title">{{team.name}}</view>
+    <view class="sample">Sample data for demonstration</view>
+  </view>
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="id" class="tab {{currentTab === item.id ? 'active' : ''}}" bindtap="switchTab" data-tab="{{item.id}}" aria-role="button" hover-class="pressed">{{item.name}}</view>
+  </view>
+  <view class="content">
+    <button class="action add" wx:if="{{isAdmin}}" bindtap="edit">+ Add {{section.action}}</button>
+    <view class="meta legend" wx:if="{{section.kind === 'match'}}">Shanghai time (UTC+8){{team.id === 'volleyball' ? ' · Best of three sets' : ''}}</view>
+    <view wx:if="{{!rows.length}}" class="empty">No entries yet.</view>
+    <view wx:for="{{rows}}" wx:key="id" class="entry">
+      <view wx:if="{{currentTab === 'news'}}" bindtap="viewArticle" data-id="{{item.id}}" hover-class="pressed" aria-role="button">
+        <image wx:if="{{item.image && !missing[item.id]}}" class="banner" mode="aspectFill" src="/images/{{item.image}}.png" binderror="imageError" data-id="{{item.id}}"/>
+        <view class="meta">{{item.date}}</view>
+        <view class="news-title">{{item.title}}</view>
+        <view class="excerpt">{{item.body}}</view>
+        <view class="read">Read announcement ›</view>
+      </view>
+      <view wx:elif="{{currentTab === 'roster'}}" class="row">
+        <view class="number">{{item.number || '–'}}</view>
+        <image class="avatar" wx:if="{{item.image && !missing[item.id]}}" src="/images/{{item.image}}.png" mode="aspectFill" binderror="imageError" data-id="{{item.id}}"/>
+        <view class="grow">
+          <view class="name">{{item.name}}</view>
+          <view class="meta">{{item.position || 'Position TBD'}}{{item.role ? ' · ' + item.role : ''}}</view>
+        </view>
+      </view>
+      <block wx:else>
+        <view class="row">
+          <view class="meta">{{item.date}} · {{item.time}}</view>
+          <view class="status {{item.outcome || ''}}">{{item.outcome || item.label}}</view>
+        </view>
+        <view class="competition">{{item.competition}} · {{item.side}}</view>
+        <block wx:if="{{currentTab === 'results'}}">
+          <view class="row score_line"><text>Stallions</text><text>{{item.ours}}</text></view>
+          <view class="row score_line"><text class="grow">{{item.opponent}}</text><text>{{item.theirs}}</text></view>
+          <view class="meta">Completed · {{item.venue || 'Venue unavailable'}}</view>
+        </block>
+        <block wx:else>
+          <view class="news-title">Stallions vs {{item.opponent}}</view>
+          <view class="meta">{{item.venue || 'Venue TBD'}}</view>
+        </block>
+        <view wx:if="{{item.summary}}" class="body">{{item.summary}}</view>
+      </block>
+      <view wx:if="{{isAdmin}}" class="row actions">
+        <button class="quiet" data-id="{{item.id}}" bindtap="edit">Edit</button>
+        <button class="quiet danger" data-id="{{item.id}}" bindtap="confirmDelete">Delete</button>
+      </view>
+    </view>
+  </view>
+</block>

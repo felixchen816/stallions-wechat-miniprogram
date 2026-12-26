@@ -1,0 +1,10 @@
+<view class="content">
+  <view class="sample">Sample data for demonstration</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <block wx:else>
+    <view class="meta">{{team.name}} · {{item.date}}</view>
+    <view class="title">{{item.title}}</view>
+    <image wx:if="{{item.image && !missing[item.id]}}" class="photo" src="/images/{{item.image}}.png" mode="widthFix" data-id="{{item.id}}" binderror="imageError"/>
+    <view class="body">{{item.body}}</view>
+  </block>
+</view>

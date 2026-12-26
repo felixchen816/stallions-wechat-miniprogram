@@ -1,0 +1,13 @@
+{
+  "compileType": "miniprogram",
+  "projectname": "Stallions",
+  "appid": "touristappid",
+  "setting": { "es6": true, "postcss": true, "minified": true, "enhance": true },
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "tests" },
+      { "type": "folder", "value": "docs" },
+      { "type": "file", "value": "README.md" }
+    ]
+  }
+}

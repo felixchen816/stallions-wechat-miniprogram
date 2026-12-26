@@ -1,0 +1,70 @@
+<view class="content">
+  <view class="sample">Sample data for demonstration · Local only</view>
+  <form wx:if="{{ready}}" bindsubmit="submit">
+    <view class="meta">{{team.name}} · Demo admin</view>
+    <view class="title">{{id ? 'Edit' : 'Add'}} {{kind === 'news' ? 'announcement' : kind}}</view>
+    <block wx:if="{{kind === 'news'}}">
+      <view class="label">Title</view>
+      <input class="field" name="title" value="{{draft.title}}" maxlength="80" placeholder="Announcement title" cursor-spacing="28"/>
+      <view class="label">Announcement</view>
+      <textarea class="field area" name="body" value="{{draft.body}}" maxlength="2000" cursor-spacing="36" placeholder="Write the full announcement"/>
+    </block>
+    <block wx:if="{{kind === 'player'}}">
+      <view class="label">Display name</view>
+      <input class="field" name="name" value="{{draft.name}}" maxlength="80" placeholder="Fictional name" cursor-spacing="28"/>
+      <view class="label">Jersey number (optional)</view>
+      <input class="field" name="number" value="{{draft.number}}" maxlength="2" type="number" placeholder="0–99"/>
+      <view class="label">Position</view>
+      <picker range="{{positions}}" value="{{positionIndex}}" data-field="position" bindchange="change">
+        <view class="field">{{positions[positionIndex]}} ›</view>
+      </picker>
+      <view class="label">Role (optional)</view>
+      <input class="field" name="role" value="{{draft.role}}" maxlength="80" cursor-spacing="28" placeholder="e.g. Captain"/>
+    </block>
+    <block wx:if="{{kind === 'match'}}">
+      <view class="label">Opponent</view>
+      <input class="field" name="opponent" value="{{draft.opponent}}" maxlength="80" placeholder="Team name"/>
+      <view class="label">Competition or event</view>
+      <input class="field" name="competition" value="{{draft.competition}}" maxlength="80" placeholder="e.g. Friendly"/>
+      <view class="label">Venue (optional)</view>
+      <input class="field" name="venue" value="{{draft.venue}}" maxlength="80" placeholder="Court or field"/>
+      <view class="label">Stallions side</view>
+      <picker range="{{sides}}" value="{{sideIndex}}" data-field="side" bindchange="change">
+        <view class="field">{{draft.side}} ›</view>
+      </picker>
+    </block>
+    <block wx:if="{{kind !== 'player'}}">
+      <view class="label">{{kind === 'news' ? 'Publication date' : 'Match date and time'}} · Shanghai</view>
+      <view class="row">
+        <picker class="grow" mode="date" value="{{draft.date}}" data-field="date" bindchange="change">
+          <view class="field">{{draft.date}} ›</view>
+        </picker>
+        <picker wx:if="{{kind === 'match'}}" class="grow" mode="time" value="{{draft.time}}" data-field="time" bindchange="change">
+          <view class="field">{{draft.time}} ›</view>
+        </picker>
+      </view>
+    </block>
+    <block wx:if="{{kind === 'match'}}">
+      <view class="label">Match status</view>
+      <picker range="{{statuses}}" value="{{statusIndex}}" data-field="status" bindchange="change">
+        <view class="field">{{draft.status}} ›</view>
+      </picker>
+      <block wx:if="{{draft.status === 'Completed'}}">
+        <view class="label">{{team.id === 'volleyball' ? 'Sets won (best of three)' : 'Final score'}}</view>
+        <view class="row">
+          <input class="field grow" name="ours" type="number" value="{{draft.ours}}" maxlength="3" placeholder="Stallions" cursor-spacing="28"/>
+          <input class="field grow" name="theirs" type="number" value="{{draft.theirs}}" maxlength="3" placeholder="Opponent" cursor-spacing="28"/>
+        </view>
+      </block>
+      <view class="label">Summary (optional)</view>
+      <textarea class="field area" name="summary" value="{{draft.summary}}" maxlength="2000" cursor-spacing="36" placeholder="Match notes"/>
+    </block>
+    <view wx:else class="row label">
+      <text>Use {{team.name}} illustration</text>
+      <switch checked="{{!!draft.image}}" bindchange="toggleImage" color="#153b6d"/>
+    </view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <button form-type="submit" class="action" disabled="{{saving}}">Save on device</button>
+  </form>
+  <view wx:else class="error">{{error}}</view>
+</view>

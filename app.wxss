@@ -1,0 +1,45 @@
+page {
+  background: #fff;
+  color: #122e51;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+view, text, button, input, textarea, swiper, image {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+button.action, button.quiet {
+  margin: 0;
+  width: 100%;
+  border-radius: 5px;
+  padding: 11px 12px;
+  line-height: 1.4;
+  font-size: 16px;
+  font-weight: 600;
+  color: #102e55;
+  background: #ffdf0f;
+  min-height: 46px;
+}
+button.quiet { background: #f0f3f6; }
+button.danger { color: #a12121; }
+button::after { border: none; }
+.button-hover, .pressed { opacity: .7; }
+.content {
+  padding: 32rpx;
+  padding-bottom: calc(44rpx + env(safe-area-inset-bottom));
+  max-width: 640px;
+  margin: auto;
+}
+.title { font-size: 21px; font-weight: 650; line-height: 1.3; }
+.meta, .sample { color: #526379; font-size: 13px; }
+.sample { text-align: center; padding: 10px 0; }
+.empty { padding: 24px 12px; text-align: center; color: #526379; background: #f6f7f9; }
+.error { margin: 16px 0; color: #9c2921; }
+.wordmark { font-family: Georgia, serif; text-align: center; font-weight: 900; letter-spacing: 2px; color: #0c2e57; font-size: 54rpx; }
+.rule { width: 80rpx; height: 6rpx; background: #f2c900; margin: 8rpx auto; }
+.body { white-space: pre-wrap; color: #25354a; margin-top: 12px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.grow { flex: 1; }

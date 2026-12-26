@@ -1,0 +1,37 @@
+<view class="container2">
+  <scroll-view class="left_tab" scroll-y>
+    <view class="directory">Teams</view>
+    <view wx:for="{{teams}}" wx:key="id" class="team-link {{favorite === item.id ? 'favorite' : ''}}" data-team="{{item.id}}" bindtap="openTeam" hover-class="pressed" aria-role="button">
+      {{item.name}}<text wx:if="{{favorite === item.id}}"> ★</text>
+    </view>
+    <view class="directory muted">No records</view>
+    <view class="unlisted" wx:for="{{other}}" wx:key="*this">{{item}}</view>
+  </scroll-view>
+  <view class="news">
+    <view class="wordmark">STALLIONS</view>
+    <view class="rule"></view>
+    <view class="sample">Sample data for demonstration</view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <block wx:else>
+      <view class="title">Stallions News</view>
+      <swiper wx:if="{{news.length}}" class="swiper_container" indicator-dots="{{news.length > 1}}" circular="{{news.length > 1}}" indicator-active-color="#102e55">
+        <swiper-item wx:for="{{news}}" wx:key="id">
+          <view class="slide" bindtap="viewArticle" data-id="{{item.id}}" hover-class="pressed" aria-role="button">
+            <image wx:if="{{item.image && !missing[item.id]}}" class="banner" src="/images/{{item.image}}.png" mode="aspectFill" data-id="{{item.id}}" binderror="imageError"/>
+            <view class="meta">{{item.teamName}} · {{item.date}}</view>
+            <view class="headline">{{item.title}}</view>
+          </view>
+        </swiper-item>
+      </swiper>
+      <view class="empty" wx:else>No news yet.</view>
+      <view class="title upcoming">Upcoming Games</view>
+      <view class="meta">Shanghai time (UTC+8)</view>
+      <view wx:for="{{games}}" wx:key="id" class="game" data-team="{{item.teamId}}" data-tab="fixtures" bindtap="openTeam" hover-class="pressed" aria-role="button">
+        <view class="meta">{{item.date}} · {{item.time}}</view>
+        <view class="opponent">{{item.teamName}} vs {{item.opponent}}</view>
+        <view class="meta">{{item.venue || 'Venue TBD'}} · {{item.side}}</view>
+      </view>
+      <view class="empty" wx:if="{{!games.length}}">No upcoming games.</view>
+    </block>
+  </view>
+</view>

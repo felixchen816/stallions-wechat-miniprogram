@@ -1,0 +1,5 @@
+.setting_item { padding: 18px 0; border-bottom: 1px solid #dfe4ea; }
+.meta, .section { margin: 16px 0; }
+.section { font-weight: bold; }
+button.quiet { margin-top: 12px; }
+button.danger { margin-top: 32px; }

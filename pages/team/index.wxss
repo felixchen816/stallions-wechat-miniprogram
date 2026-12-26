@@ -1,0 +1,22 @@
+.masthead { padding: 36rpx 0 10rpx; text-align: center; }
+.tabs { display: flex; border-bottom: 1px solid #dce1e8; }
+.tab { flex: 1; text-align: center; padding: 14px 0; font-size: 15px; }
+.active { background: #ffdf0f; font-weight: bold; }
+.entry { margin-bottom: 14px; padding: 16px; background: #fff; border: 1px solid #d9e0e6; border-radius: 5px; }
+.banner { display: block; width: 100%; height: 266rpx; margin-bottom: 14px; }
+.news-title { font-size: 19px; font-weight: bold; margin: 5px 0; }
+.excerpt { color: #35485f; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.read { font-size: 14px; font-weight: 600; margin-top: 12px; }
+.score_line { font-size: 18px; font-weight: 650; padding: 6px 0; }
+.score_line text:last-child { flex-shrink: 0; }
+.competition { margin: 6px 0; font-size: 14px; }
+.status { padding: 3px 8px; border-radius: 3px; font-size: 13px; font-weight: bold; background: #fff2aa; }
+.W { background: #176844; color: white; }
+.L { background: #a12828; color: white; }
+.D { background: #ffd58a; }
+.number { width: 36px; font-weight: bold; font-size: 22px; text-align: center; border-bottom: 3px solid #ffdf0f; }
+.name { font-weight: 600; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; }
+.actions { margin-top: 16px; }
+.actions button { flex: 1; }
+.legend, button.add { margin-bottom: 16px; }

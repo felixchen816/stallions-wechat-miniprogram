@@ -1,0 +1,2 @@
+.photo { width: 100%; }
+.title { margin: 12px 0 20px; font-size: 24px; }
